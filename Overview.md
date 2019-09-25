@@ -14,14 +14,17 @@ SaltBlock does support shared file encryption. The way this works is by generati
 
 **Keys**: SaltBlock leverages the Android KeyStore to generate and securely store your keys. On a base level, this means that in order to retrieve your keys you have the device on your body, your app has to be the one accessing the keys created in your app, and you need the correct alias to access your keys. In theory, the keys could be taken if the device was rooted, however, the purpose of this library is to secure data in transit or stored on the cloud, SaltBlock does not protect against your device being rooted. The only key that is not generated and stored using the key store is the one time key that is used to encrypt your shared files. That key is then wrapped with and RSA public key and shared. Otherwise that key is never stored on the device. Furthermore, the Android KeyStore cannot be used to generate that key because Android does not allow the bytes of a secret key stored in the keystore to be extracted.
 
-**Key Alias**: When encrypting/decrypting with SaltBlock, you will occasionally be required to pass a keyAlias. This tells the KeyStore what key to retrieve. Technically, SaltBlock allows you to create as many keys as you want, but you must have a different alias for each key. For additional security, we recommend that you do not hardcode your aliases in your app. Be sure to keep track of which alias you are using for each encryption so that you use the correct alias to decrypt that data. SaltBlock does not track this for you, if you encrypt using a key under one alias, it will only decrypt with the key information under that same alias. 
+**Key Alias**: When encrypting/decrypting with SaltBlock, you will occasionally be required to pass a keyAlias. This tells the KeyStore what key to retrieve. Technically, SaltBlock allows you to create as many keys as you want, but you must have a different alias for each key. For additional security, we recommend that you do not hardcode your aliases in your app. **Be sure to keep track of which alias you are using for each encryption so that you use the correct alias to decrypt that data**. SaltBlock does not track this for you, if you encrypt using a key under one alias, it will only decrypt with the key information under that same alias. 
 
-RSA works slightly differently. When you send your public key to someone, you will access it by passing an alias for your RSA key. When you decrypt data that was encrypted with a public key, it must be decrypted with the private key that resides at the same alias. Here is a brief example:
+Although RSA still requires consistent aliasing, it works slightly differently in that it involves key sharing. When you send your public key to someone, you will first access it by passing an alias for your RSA key and send the key it returns. When you decrypt data that was encrypted with a public key, it must be decrypted with the private key that resides at the same alias used to retrieve the key in the first place. Here is a brief example:
 
 Alice wants to share an encrypted string with Bob.
+
 Bob retrieves their public key stored at alias `"bobsRSAAlias"` and sends that public key to Alice.
+
 Alice encrypts the string with the received public key and sends the cipher to Bob.
-Bob receives the cipher and must then decrypt with the private key store at alias `"bobsRSAAlias"`.
+
+Bob receives the cipher and must then decrypt with the private key stored at alias `"bobsRSAAlias"`.
 
 If Bob had another rsa key, stored under alias `"bobsBackUpRSAAlias"`, Bob could not use the private key at this alias to decrypt data that Alice encrypted with the public key originally stored under `"rsaAliasOfBob"`. Trying to do so would yield an error and result in a failure to decrypt the cipher. 
 
