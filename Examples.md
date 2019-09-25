@@ -139,6 +139,6 @@ Since RSA requires encrypting with a public key and decrypting with the correspo
 private final String myRSAAlias = "_UNIQUE_RSA_ALIAS_";
 SaltBlock saltBlock = new SaltBlock();
 String publicKey = saltBlock.getPublicKey(myRSAAlias);
-saltBlock.encryptRSA(publicKey, /* data to encrypt */);
-saltBlock.decryptRSA(myRSAAlias, /*result from above encryption*/);
+result = saltBlock.encryptRSA(publicKey, /* data to encrypt */);
+saltBlock.decryptRSA(myRSAAlias, result);
 ```
