@@ -4,7 +4,7 @@ SaltBlock is designed to simplify data encryption for developers who do not want
 # Usage
 SaltBlock was built with the idea that not EVERYTHING can realistically be encrypted. As a result, you can encrypt things at a granular level (a single string) all the way to entire data objects and files. How you use it is up to you. _**Note**_ some things in the following paragraphs may seem out of order. Not to worry, if you read the whole thing it will become clear as everything will be explained in time. You can also reference the **[Examples](https://github.com/schordas/SaltBlock/wiki/Examples)** for a quick start.
 
-While it significantly simplifies implementation of encryption/decryption, it requires some knowledge of the topic. SaltBlock utilizes the **AES/GCM/NoPadding** and **RSA/ECB/PKCS1Padding** transformations. It is up to you to keep track of what data you encrypt with which algorithms (i.e. AES or RSA).
+While it significantly simplifies implementation of encryption/decryption, it requires some knowledge of the topic. SaltBlock utilizes the **AES/GCM/NoPadding** and **RSA/ECB/PKCS1Padding** transformations. It is up to you to keep track of what data you encrypt with which algorithms (i.e. AES or RSA). See [Transformations](https://github.com/schordas/SaltBlock/wiki/Overview#transformations)
 
 ### AES
 AES is a symmetric encryption, meaning it encrypts and decrypts data with a single private key that should not be shared. In the case of this library, the private key cannot be shared. It should only be used for encrypting data for one user to see. 
