@@ -35,4 +35,4 @@ Although RSA still requires consistent aliasing, it works slightly differently i
 Further explanation of this in practice can be found in **[Examples](https://github.com/schordas/SaltBlock/wiki/Examples)**. 
 
 ### Key Sharing
-SaltBlock does not handle key sharing for you, you must do this on your own. However, SaltBlock does provide you a way to retrieve your public key for RSA encryption as well as a way to received a wrapped key for shared file encryption. See **[Examples](https://github.com/schordas/SaltBlock/wiki/Examples)**
+SaltBlock does not handle key sharing for you, you must do this on your own. However, SaltBlock does provide you a way to retrieve your public key for RSA encryption as well as a way to received a wrapped key for shared file encryption. See **[Retrieving](https://github.com/schordas/SaltBlock/wiki/Examples#retrieving-public-keys)** and **[Shared File Encryption/Decryption](https://github.com/schordas/SaltBlock/wiki/Examples#retrieving-public-keys)**
