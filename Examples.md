@@ -63,3 +63,7 @@ SaltBlock saltBlock = new SaltBlock();
 saltBlock.encryptAES(myAESAlias, file);
 saltBlock.decrypt(myAESAlias, file);
 ```
+
+# RSA
+While AES has four specified encryption methods, RSA has only three. SaltBlock doesn't bother to encrypt files with RSA because we assume that files will exceed RSA's byte size limitations. Outside of that, implementing RSA only differs (in terms of utilizing SaltBlock) in that you do not pass an alias to encrypt. Rather, you pass a public key that someone has (in theory) shared with you. Therefore, the examples of encryption/decryption will not be as in depth for RSA and will instead focus on other uses. 
+### RSA 
