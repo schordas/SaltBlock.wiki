@@ -132,3 +132,13 @@ File file = /* file retrieved, defined by your app */;
 SaltBlock saltBlock = new SaltBlock();
 File file = saltBlock.decryptSharedFile(myRSAAlias, wrappedKey, file);
 ```
+
+# Testing RSA
+Since RSA requires encrypting with a public key and decrypting with the corresponding private key, you can test this by retrieving your public key, passing it into an encryption function, then decrypting using the alias to retrieve your public key.
+```java
+private final String myRSAAlias = "_UNIQUE_RSA_ALIAS_";
+SaltBlock saltBlock = new SaltBlock();
+String publicKey = saltBlock.getPublicKey(myRSAAlias);
+saltBlock.encryptRSA(publicKey, /* data to encrypt */);
+saltBlock.decryptRSA(myRSAAlias, /*result from above encryption*/);
+```
