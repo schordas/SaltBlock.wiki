@@ -18,14 +18,14 @@ SaltBlock does support shared file encryption. The way this works is by generati
 
 Although RSA still requires consistent aliasing, it works slightly differently in that it involves key sharing. When you send your public key to someone, you will first access it by passing an alias for your RSA key and send the key it returns. When you decrypt data that was encrypted with a public key, it must be decrypted with the private key that resides at the same alias used to retrieve the key in the first place. Here is a brief example:
 
-Alice wants to share an encrypted string with Bob.
+1. Alice wants to share an encrypted string with Bob.
 
-Bob retrieves their public key stored at alias `"bobsRSAAlias"` and sends that public key to Alice.
+2. Bob retrieves their public key stored at alias `"bobsRSAAlias"` and sends that public key to Alice.
 
-Alice encrypts the string with the received public key and sends the cipher to Bob.
+3. Alice encrypts the string with the received public key and sends the cipher to Bob.
 
-Bob receives the cipher and must then decrypt with the private key stored at alias `"bobsRSAAlias"`.
+4. Bob receives the cipher and must then decrypt with the private key stored at alias `"bobsRSAAlias"`.
 
-If Bob had another rsa key, stored under alias `"bobsBackUpRSAAlias"`, Bob could not use the private key at this alias to decrypt data that Alice encrypted with the public key originally stored under `"rsaAliasOfBob"`. Trying to do so would yield an error and result in a failure to decrypt the cipher. 
+5. If Bob had another rsa key, stored under alias `"bobsBackUpRSAAlias"`, Bob could not use the private key at this alias to decrypt data that Alice encrypted with the public key originally stored under `"rsaAliasOfBob"`. Trying to do so would yield an error and result in a failure to decrypt the cipher. 
 
 Further explanation of this in practice can be found in **[Examples](https://github.com/schordas/SaltBlock/wiki/Examples)**. 
