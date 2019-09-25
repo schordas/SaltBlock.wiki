@@ -84,5 +84,5 @@ String publicKey = // some method of retrieving a key you have set up in your ap
 ...
 
 SaltBlock saltBlock = new SaltBlock();
-saltBlock.encryptRSA(publicKey, /*data to encrypt*/;
+saltBlock.encryptRSA(publicKey, /*data to encrypt*/);
 ```
