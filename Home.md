@@ -1,1 +1,1 @@
-Welcome to the SaltBlock wiki!
+## Welcome to the SaltBlock wiki!
