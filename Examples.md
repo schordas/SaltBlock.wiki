@@ -1,4 +1,4 @@
-## AES
+# AES
 ### AES String Encryption/Decryption
 This example takes a plain text string, returns a cipher string, and finally decrypts that string back to plain text with AES.
 ```java
