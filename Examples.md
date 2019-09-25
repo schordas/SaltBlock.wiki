@@ -102,4 +102,33 @@ SaltBlock saltBlock = new SaltBlock();
 String plainText = saltBlock.decryptRSA(myRSAAlias, cipherData);
 ```
 
-#Shared File Encryption
+# Shared File Encryption/Decryption
+### Encryption
+File encryption in SaltBlock assumes that the file you will be encrypting will be too large for RSA. Therefore, in the background it creates an AES key for one-time use to encrypt the file contents. That key is then wrapped using a public key you received from someone else. Then you are returned the wrapped AES key and the file. You send both to the recipient. 
+```java
+String publicKey = /* some method of retrieving a key, defined by your app */;
+
+...
+
+File directory = getFilesDir();
+File file = new File(directory, filename);
+
+SaltBlock saltBlock = new SaltBlock();
+Pair<String, File> result = saltBlock.encryptSharedFile(publicKey, file);
+// Share result.a and result.b 
+```
+### Decryption
+When decrypting, you are required to pass an alias. This alias, again, should be the same one used to retrieve your public key when you shared it in the first place. It also requires the wrapped key and the file contents received. 
+```java
+private final String myRSAAlias = "_UNIQUE_RSA_ALIAS_";
+
+...
+
+String wrappedKey = /* Wrapped key string retrieved, defined by your app*/;
+File file = /* file retrieved, defined by your app */;
+
+...
+
+SaltBlock saltBlock = new SaltBlock();
+File file = saltBlock.decryptSharedFile(myRSAAlias, wrappedKey, file);
+```
