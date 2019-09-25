@@ -76,13 +76,30 @@ private final String myRSAAlias = "_UNIQUE_RSA_ALIAS_";
 SaltBlock saltBlock = new SaltBlock();
 String publicKey = saltBlock.getPublicKey(myRSAAlias);
 ```
-### RSA encryption
+### RSA Encryption
 When encrypting with RSA, SaltBlock expects that you have received a public key from elsewhere and that you will be encrypting with that. 
 ```java
-String publicKey = // some method of retrieving a key you have set up in your app
+String publicKey = /* some method of retrieving a key, defined by your app */;
 
 ...
 
 SaltBlock saltBlock = new SaltBlock();
 saltBlock.encryptRSA(publicKey, /*data to encrypt*/);
 ```
+### RSA Decryption
+When decrypting, SaltBlock assumes you will be passing data that someone else has encrypted using your public key. **Note** that the alias you pass when decrypting must be the same alias you used when sharing the public key. 
+```java
+private final String myRSAAlias = "_UNIQUE_RSA_ALIAS_";
+
+...
+
+String cipherData = /* some method of retrieving the data someone else has encrypted using your public key, defined by your app */;
+
+...
+
+SaltBlock saltBlock = new SaltBlock();
+// This alias has to be the same alias used when your public key was retrieved and sent. 
+String plainText = saltBlock.decryptRSA(myRSAAlias, cipherData);
+```
+
+#Shared File Encryption
