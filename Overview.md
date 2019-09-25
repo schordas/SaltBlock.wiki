@@ -1,7 +1,7 @@
-## The Goal
+# The Goal
 SaltBlock is designed to simplify data encryption for developers who do not want to take the time to create keys, manage keys, and implement the code for encryption and decryption. Its purpose is to inspire developers to make encrypting user data the standard. The idea is to reduce the amount of data that is being sold/analyzed as well as protect user data from subpoenas, hacks, and potentially surveillance. 
 
-## Usage
+# Usage
 SaltBlock was built with the idea that not EVERYTHING can realistically be encrypted. As a result, you can encrypt things at a granular level (a single string) all the way to entire data objects and files. How you use it is up to you. _**Note**_ some things in the following paragraphs may seem out of order. Not to worry, if you read the whole thing it will become clear as everything will be explained in time. You can also reference the **[Examples](https://github.com/schordas/SaltBlock/wiki/Examples)** for a quick start.
 
 While it significantly simplifies implementation of encryption/decryption, it requires some knowledge of the topic. SaltBlock utilizes the **AES/GCM/NoPadding** and **RSA/ECB/PKCS1Padding** transformations. It is up to you to keep track of what data you encrypt with which algorithms (i.e. AES or RSA).
@@ -36,3 +36,6 @@ Further explanation of this in practice can be found in **[Examples](https://git
 
 ### Key Sharing
 SaltBlock does not handle key sharing for you, you must do this on your own. However, SaltBlock does provide you with a way to retrieve your public key for RSA encryption as well as a way to access a wrapped key for shared file encryption. See **[Retrieving](https://github.com/schordas/SaltBlock/wiki/Examples#retrieving-public-keys)** and **[Shared File Encryption/Decryption](https://github.com/schordas/SaltBlock/wiki/Examples#shared-file-encryptiondecryption)**
+
+### Transformations
+As mentioned above, SaltBlock uses **AES/GCM/NoPadding** and **RSA/ECB/PKCS1Padding**. It is assumed that whatever keys you may be sharing between instances of your app utilize the same. SaltBlock has not yet been tested between iOS and Android, currently it assumes that all encryption in your app is being handled by SaltBlock. 
